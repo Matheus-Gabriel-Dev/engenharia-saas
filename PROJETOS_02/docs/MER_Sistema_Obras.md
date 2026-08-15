@@ -415,10 +415,9 @@ erDiagram
 # Nucleo inicial
 
 ## Obra
-Nome: Obra
-
 O que representa: Uma obra representa um projeto de construção que está sendo executado por um engenheiro
-### Informações
+
+Informações:
 identificador
 nome
 endereço/localização
@@ -435,7 +434,7 @@ funcionários associados
 equipamentos associados
 ocorrências
 
-### Comportamentos
+Comportamentos:
 iniciar obra
 finalizar obra
 alterar status
@@ -481,13 +480,224 @@ Cronograma
 
 
 ## Cliente
+O que representa
+
+A pessoa ou empresa que contratou a execução da obra.
+
+Informações
+identificador
+nome/razão social
+CPF/CNPJ
+telefone
+email
+endereço
+obras associadas
+
+Comportamentos:
+
+atualizar informações
+adicionar obra
+consultar obras
+Relacionamentos
+Cliente → Obra
+
+Aqui existe uma coisa importante:
+
+Um cliente pode ter uma ou várias obras.
+
 ## Funcionário
+
+O que representa:
+
+Uma pessoa que trabalha na execução ou apoio da obra.
+
+Informações:
+identificador
+nome
+CPF
+função
+contato
+data de admissão
+tipo de contrato
+salário/remuneração
+status
+
+Comportamentos:
+atualizar informações
+registrar presença
+registrar ausência
+associar-se a uma obra
+Relacionamentos
+Funcionário ↔ Obra
+Funcionário → Treinamento
+Funcionário → EPI/EPC
+
 ## Etapa
+O que representa
+
+Uma parte específica da execução da obra.
+
+Exemplos:
+
+Fundação
+Estrutura
+Alvenaria
+Instalações elétricas
+Instalações hidráulicas
+Acabamento
+
+Informações:
+
+identificador
+nome
+descrição
+data prevista de início
+data prevista de término
+data real de início
+data real de término
+status
+percentual de conclusão
+
+Comportamentos:
+iniciar
+concluir
+atualizar progresso
+alterar prazo
+
+Relacionamentos:
+Etapa → Obra
+Etapa → Material
+Etapa → Equipamento
+Etapa → Funcionário
+Etapa → Ocorrência
+
 ## Orçamento
+O que representa:
+
+O planejamento financeiro da obra, contendo os custos previstos para sua execução.
+
+Informações:
+
+identificador
+valor total previsto
+data de criação
+versão
+status
+itens do orçamento
+obra associada
+
+Comportamentos:
+adicionar item
+remover item
+atualizar item
+calcular total
+comparar previsto vs. realizado
+
+Relacionamentos:
+Orçamento → Obra
+Orçamento → Item de orçamento
 ## Material
+O que representa:
+
+Um recurso físico utilizado na execução da obra.
+
+Informações:
+
+identificador
+nome
+descrição
+unidade de medida
+quantidade
+custo unitário
+fornecedor
+estoque mínimo
+
+Comportamentos:
+registrar entrada
+registrar saída
+atualizar quantidade
+consultar disponibilidade
+
+Relacionamentos:
+Material → Fornecedor
+Material → Obra
+Material → Estoque
+Material → Etapa
+
 ## Equipamento
+
+O que representa:
+
+Uma máquina, ferramenta ou equipamento utilizado na execução da obra.
+
+Exemplos:
+
+escavadeira
+betoneira
+guindaste
+compactador
+
+Informações:
+identificador
+nome
+tipo
+fabricante
+modelo
+número de identificação
+estado
+data de aquisição/locação
+custo
+status
+
+Comportamentos:
+associar à obra
+registrar utilização
+registrar manutenção
+registrar vistoria
+registrar indisponibilidade
+
 ## Ocorrência
--------------------------
+O que representa:
+
+Um acontecimento relevante durante a execução da obra que precisa ser registrado para acompanhamento, análise ou justificativa futura.
+
+Exemplos:
+Atraso de material
+Falta de funcionário
+Falha de equipamento
+Chuva
+Acidente
+Problema de execução
+Alteração de projeto
+
+Informações:
+identificador
+título
+descrição
+data/hora
+tipo
+gravidade
+status
+responsável pelo registro
+etapa afetada
+impacto
+observações
+
+Comportamentos:
+registrar ocorrência
+atualizar ocorrência
+encerrar ocorrência
+associar a uma etapa
+registrar impacto
+Relacionamentos
+Ocorrência → Obra
+Ocorrência → Etapa
+Ocorrência → Funcionário
+Ocorrência → Material
+Ocorrência → Equipamento
+
+
+-----------------------
 Fornecedor
 PedidoCompra
 Entrega
