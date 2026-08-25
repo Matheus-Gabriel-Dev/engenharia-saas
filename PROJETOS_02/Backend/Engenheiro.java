@@ -12,7 +12,7 @@ public class Engenheiro {
     }
 
     //Regra de validacao Regional do CREA(Ex: SP12345678)
-    public boolean isCreadValido(){
+    public boolean isCreaValido(){
         //// Explicação da Regex: ^[A-Z]{2} (duas letras da sigla do estado) \\d{6,10}$ (entre 6 e 10 números)
         String regexCrea = "^[A-Z]{2}\\d{6,10}$";
         return Pattern.matches(regexCrea, this.crea);
