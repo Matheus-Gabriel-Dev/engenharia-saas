@@ -42,21 +42,21 @@ public class Obra {
     public void Iniciar(){
         System.out.println("-----------PROCESSANDO VALIDACAO DE INICIO DA OBRA----------");
 
-        //Validacao para ver se possui responsavel tecnico
+         //Validacao para ver se possui responsavel tecnico
         if(contadorEngenheiros == 0){
             System.out.println("Status: REJEITADO - Motivo: Nao ha nenhum engenheiro responsavel vinculado");
-            System.out.println("Resultado: A obra "+this.nomeDaObra+"NAO foi inciada");
+            System.out.println("Resultado: A obra " + this.nome + " NAO foi iniciada");
             return;
         }
 
         boolean possuiResponsavelValido = false;
 
         //Varre a lista de engenheiros cadastrados validando um por um
-        for(int i=0; i< contadorEngenheiros; i++){
+        for (int i = 0; i < contadorEngenheiros; i++){
             Engenheiro eng = engenheirosResponsaveis[i];
 
-            if(eng.isCreadValido()){
-                System.out.println("Engenheiro: "+eng.getNome()+ "| CREA: " +eng.getCrea() + " -> [Status: ACEITO]");
+            if(eng.isCreaValido()){
+                System.out.println("Engenheiro: " + eng.getNome() + " | CREA: " + eng.getCrea() + " -> [Status: ACEITO]");
                 possuiResponsavelValido = true; //Achou pelo menos 1 CREA correto
             }else{
                 System.out.println("Engenheiro: " +eng.getNome() + "| CREA: "+eng.getCrea()+"-> [Status: INVALIDO]");
@@ -67,14 +67,14 @@ public class Obra {
     // Regra final baseada nos status encontrados
     if(possuiResponsavelValido){
         this.status = StatusObra.EM_ANDAMENTO;
-        System.out.println("Resultado: Sucesso! A obra "+this.nomeDaObra+"foi inciada");
+        System.out.println("Resultado: Sucesso! A obra "+this.nome+"foi inciada");
     }else{
         System.out.println("Resultado: Rejeitado~ Nenhum engenheiro possui um registro CREA valido.");
-        System.out.println("Resultado: A obra "+this.nomeDaObra+"NAO FOI INICIADA");
+        System.out.println("Resultado: A obra "+this.nome+"NAO FOI INICIADA");
     }
-
       
     }
+
     //Getters e Setters
     // Retorna o array com os 3 engenheiros guardados
     public Engenheiro[] getEngenheirosResponsaveis() {
@@ -85,7 +85,5 @@ public class Obra {
     public StatusObra getstatus(){
         return this.status;
     }
-            
-            
 }
 
